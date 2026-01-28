@@ -7,24 +7,38 @@
 #include "initialize_leds.h"
 #include "state_machine_logic.h"
 
-/* This results in approximately 0.5s of delay assuming 32 MHz CPU_CLK */
-#define DELAY (16000000)
+// This results in approximately 1 second of delay assuming 32 MHz CPU_CLK
+#define DELAY (16000000*2)
 
-int main(void)
-{
+// The 24 LED pins OR'ed together
+#define LED_PINS ((1 << 26) | (1 << 25) | (1 << 24) | (1 << 23) | (1 << 22) | (1 << 21) | (1 << 18) | (1 << 17) | (1 << 16) | (1 << 15) | (1 << 14) | (1 << 13) | (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 7) | (1 << 6) | (1 << 5) | (1 << 28) | (1 << 1) | (1 << 0) | (1 << 27))
+
+
+int main(void) {
     InitializeGPIO();
-    
-    int state = OFF; // initialize state machine
 
-    // Functional
+    // Initialize state indices
+    int mIdx = 0; // Minute Index
+    int hIdx = 0; // Hour Index
+
     while (1) {
-        int output = GetStateOutputGPIOA(state);
-        GPIOA->DOUT31_0 = output;
+        // Get new state output bits
+        int output = GetStateOutputGPIOA(mIdx, hIdx);
+        
+        // Write to the port using SET and CLR registers to avoid overwriting other pins        
+        GPIOA->DOUTSET31_0 = LED_PINS; // Turn off the previous LEDs using SET register
+        GPIOA->DOUTCLR31_0 = output; // Turn on the new LEDs using the CLR register since LED is Active LOW
 
-        state = GetNextState(state);
-        delay_cycles(DELAY);
+        // Delay changing states for 1 second
+        delay_cycles(DELAY); 
+        
+        // Update the Minute index and Hour index according to MinuteFSM and HourFSM
+        hIdx = GetNextStateHour(mIdx, hIdx);
+        mIdx = GetNextStateMin(mIdx);
     }
 }
+
+
 
 /*
  * Copyright (c) 2023, Texas Instruments Incorporated
