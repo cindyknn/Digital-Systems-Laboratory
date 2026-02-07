@@ -16,17 +16,22 @@ int main(void)
     InitializeTimerG0();
 
     state_t state; // initialize state machine
+    state.mode = NORMAL;
     state.hour = 0;
     state.minute = 0;
+    state.tick_counter = 0;
+    state.button_state = BUTTON_IDLE;
+    state.button_time = 0;
 
     uint32_t input;
 
-    SetTimerG0Delay(32000); // Once per second interrupts
+    // SetTimerG0Delay(32000); // Once per second interrupts
+    SetTimerG0Delay(PERIOD); // Updates every 0.625 ms
     EnableTimerG0();
 
     while (1) {
         // Need to get input from GPIO here
-        input = GetButtonState();
+        input = GetButtonState();        
 
         // Read-Modify-Write
         int current_gpio_state = GPIOA->DOUT31_0;

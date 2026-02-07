@@ -65,12 +65,29 @@ void delay_cycles(uint32_t cycles)
 
 // TODO: Fill in the implementation here!
 void InitializeButton() {
-    
+    // 1. Reset GPIO port (the one(s) for pins that you will use)
+    GPIOB->GPRCM.RSTCTL = (GPIO_RSTCTL_KEY_UNLOCK_W | GPIO_RSTCTL_RESETSTKYCLR_CLR | GPIO_RSTCTL_RESETASSERT_ASSERT);
+
+    // 2. Enable power on GPIO port
+    GPIOB->GPRCM.PWREN = (GPIO_PWREN_KEY_UNLOCK_W | GPIO_PWREN_ENABLE_ENABLE);
+
+    delay_cycles(POWER_STARTUP_DELAY); // delay to enable GPIO to turn on and reset
+
+    // Pin PB8 = PINCM25
+    IOMUX->SECCFG.PINCM[IOMUX_PINCM25] = (IOMUX_PINCM_PC_CONNECTED | 
+                           IOMUX_PINCM_INENA_ENABLE | 
+                           IOMUX_PINCM_PIPU_ENABLE | 
+                           ((uint32_t) 0x00000001));
 }
 
 // TODO: Fill in the implementation here!
 inline uint32_t GetButtonState() {
-    return 0;
+    // Check if bit 8 is low (button pressed) by masking Input Data Register (DIN31_0) with (1 << 8)
+    if ((GPIOB->DIN31_0 & (1 << 8)) == 0) {
+        return 1;   // Pressed
+    } else {
+        return 0;   // Not pressed
+    }
 }
 
 
@@ -135,6 +152,7 @@ void InitializeTimerG0() {
 inline void SetTimerG0Delay(uint16_t delay) {
     TIMG0->COUNTERREGS.LOAD = delay; // This will load as soon as timer is enabled
 }
+
 
 inline void EnableTimerG0() {
     TIMG0->COUNTERREGS.CTRCTL |= (GPTIMER_CTRCTL_EN_ENABLED);

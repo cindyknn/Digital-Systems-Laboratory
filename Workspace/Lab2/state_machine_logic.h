@@ -1,15 +1,14 @@
 #ifndef state_machine_logic_include
 #define state_machine_logic_include
 
-int GetNextState(int current_state);
 
-int GetStateOutputGPIOA(int current_state);
+/* Define states as a tuple */
+typedef struct {
+    int hour; 
+    int minute;
+} state_t;
 
-int GetStateOutputGPIOB(int current_state);
-
-/* Define states as constants */
-#define OFF 0
-#define ON1  1
-#define ON2  2
+state_t GetNextState(state_t current_state);
+int GetStateOutputGPIOA(state_t current_state);
 
 #endif /* state_machine_logic_include */

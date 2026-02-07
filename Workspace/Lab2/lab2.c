@@ -8,8 +8,12 @@
 #include "initialize_leds.h"
 #include "state_machine_logic.h"
 
-/* This results in approximately 0.5s of delay assuming 32 MHz CPU_CLK */
-#define DELAY (16000000)
+// This results in approximately 1 second of delay assuming 32 MHz CPU_CLK
+#define DELAY (16000000*2)
+
+// The 24 LED pins OR'ed together
+#define LED_PINS ((1 << 26) | (1 << 25) | (1 << 24) | (1 << 23) | (1 << 22) | (1 << 21) | (1 << 18) | (1 << 17) | (1 << 16) | (1 << 15) | (1 << 14) | (1 << 13) | (1 << 12) | (1 << 11) | (1 << 10) | (1 << 9) | (1 << 8) | (1 << 7) | (1 << 6) | (1 << 5) | (1 << 28) | (1 << 1) | (1 << 0) | (1 << 27))
+
 
 int main(void)
 {
@@ -42,19 +46,28 @@ int main(void)
     /* --------------------------------------------------------------------- */
 
 
-    int state = OFF; // initialize state machine
+    // int state = OFF; // initialize state machine
 
-    TIMG0->COUNTERREGS.LOAD = 16000; // This will load as soon as timer is enabled
+    TIMG0->COUNTERREGS.LOAD = 32000; // This will load as soon as timer is enabled. Period in Phase 2 = 32000, Phase 3 = shorter?
     TIMG0->COUNTERREGS.CTRCTL |= (GPTIMER_CTRCTL_EN_ENABLED);
     NVIC_EnableIRQ(TIMG0_INT_IRQn); // Enable the timer interrupt
 
+
+    state_t state; // initialize state machine
+    state.hour = 0;
+    state.minute = 0;
+
     // Functional
     while (1) {
+        
+        // Read-Modify-Write
+        int current_gpio_state = GPIOA->DOUT31_0;
+        current_gpio_state &= ~(led_mask); // Make the pins that we might want to edit zeros
         int output = GetStateOutputGPIOA(state);
-        GPIOA->DOUT31_0 = output;
-
+        GPIOA->DOUT31_0 = current_gpio_state + output;
         state = GetNextState(state);
         __WFI(); // Go to sleep until timer counts down again.
+        
     }
 }
 

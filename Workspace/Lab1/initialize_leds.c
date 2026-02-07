@@ -4,18 +4,54 @@
 
 #define POWER_STARTUP_DELAY (16)
 
+
 void InitializeGPIO() {
-    // 1. Reset GPIO port (the one(s) for pins that you will use)
+    // 1. Reset GPIO port (all the pins used are in GPIO port A)
     GPIOA->GPRCM.RSTCTL = (GPIO_RSTCTL_KEY_UNLOCK_W | GPIO_RSTCTL_RESETSTKYCLR_CLR | GPIO_RSTCTL_RESETASSERT_ASSERT);
 
-    // 2. Enable power on LED GPIO port
+    // 2. Enable power on LED GPIO port A
     GPIOA->GPRCM.PWREN = (GPIO_PWREN_KEY_UNLOCK_W | GPIO_PWREN_ENABLE_ENABLE);
 
-    delay_cycles(POWER_STARTUP_DELAY); // delay to enable GPIO to turn on and reset
+    delay_cycles(POWER_STARTUP_DELAY); // Delay to enable GPIO to turn on and reset
 
-    /* Code to initialize specific GPIO PIN */
-    // PA0 is red led gpio
-    IOMUX->SECCFG.PINCM[(IOMUX_PINCM1)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001));
-    GPIOA->DOUTSET31_0 = (0x00000000);
-    GPIOA->DOESET31_0 = (0x00000001); // PA0 is our output pin for the Led
+    // Code to initialize the 24 GPIO pins in this order: LED1A, LED1B, LED2A, LED2B, LED3A, ... LED12A, LED12B
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM59)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED1A
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM55)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED1B
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM54)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED2A
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM53)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED2B
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM47)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED3A
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM46)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED3B
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM40)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED4A
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM39)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED4B
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM38)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED5A
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM37)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED5B
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM36)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED6A
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM35)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED6B
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM34)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED7A
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM22)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED7B
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM21)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED8A
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM20)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED8B
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM19)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED9A
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM14)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED9B
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM11)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED10A
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM10)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED10B
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM3)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED11A
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM2)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED11B
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM1)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED12A
+    IOMUX->SECCFG.PINCM[(IOMUX_PINCM60)] = (IOMUX_PINCM_PC_CONNECTED | ((uint32_t) 0x00000001)); //LED12B
+
+    // Set output values to 1 first (so all LEDs are off)
+    GPIOA->DOUTSET31_0 = (1 << 26) | (1 << 25) | (1 << 24) | (1 << 23) | (1 << 22) | (1 << 21) |
+     (1 << 18) | (1 << 17) | (1 << 16) | (1 << 15) | (1 << 14) | (1 << 13) | (1 << 12) | (1 << 11) |
+     (1 << 10) | (1 << 9) | (1 << 8) | (1 << 7) | (1 << 6) | (1 << 5) | (1 << 28) | (1 << 1) |
+     (1 << 0) | (1 << 27);
+
+    // Enable the output driver for the 24 pins in order: LED1A, LED1B, LED2A, LED2B, LED3A, ... LED12A, LED12B
+    GPIOA->DOESET31_0 = (1 << 26) | (1 << 25) | (1 << 24) | (1 << 23) | (1 << 22) | (1 << 21) |
+     (1 << 18) | (1 << 17) | (1 << 16) | (1 << 15) | (1 << 14) | (1 << 13) | (1 << 12) | (1 << 11) |
+     (1 << 10) | (1 << 9) | (1 << 8) | (1 << 7) | (1 << 6) | (1 << 5) | (1 << 28) | (1 << 1) |
+     (1 << 0) | (1 << 27);
+
 }
+
+

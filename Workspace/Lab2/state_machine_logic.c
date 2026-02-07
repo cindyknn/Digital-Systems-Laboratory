@@ -1,29 +1,27 @@
 #include "state_machine_logic.h"
+#include "initialize_leds.h"
 #include <ti/devices/msp/msp.h>
 
-
-int GetNextState(int current_state)
+state_t GetNextState(state_t current_state)
 {
-    if (current_state == OFF) {
-        return ON1; // If the LED is off -> on
+    state_t new_state;
+    new_state.minute = current_state.minute + 1;
+    new_state.hour = current_state.hour;
+
+    if (current_state.minute == 11) {
+        new_state.minute = 0;
+        new_state.hour = current_state.hour + 1;
+        if (new_state.hour > 11) {
+            new_state.hour = 0;
+        }
     }
-    else {
-        if (current_state == ON1)
-            return ON2;
-        else
-            return OFF; // If the LED is on -> off
-    }
+    
+    return new_state;
 }
 
-int GetStateOutputGPIOA(int current_state) {
-    if ((current_state == ON1) || (current_state == ON2)) {
-        return 0x00000000;
-    }
-    else {
-        return 0x00000001;
-    }
+int GetStateOutputGPIOA(state_t current_state) {
+    int output = led_mask;
+    output &= ~(0x1 << minute_leds[current_state.minute].pin_number);
+    output &= ~(0x1 << hour_leds[current_state.hour].pin_number);
+    return output;
 }
-
-int GetStateOutputGPIOB(int current_state) {
-    return 0;
-};
