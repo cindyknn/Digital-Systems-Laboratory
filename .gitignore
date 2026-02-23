@@ -28,3 +28,4 @@ eagle.epf
 *.gpi
 
 .DS_Store
+/.metadata/
