@@ -1065,7 +1065,11 @@
 	(footprint "LED_THT:LED_D5.0mm-4_RGB_Staggered_Pins"
 		(layer "F.Cu")
 		(uuid "3fc5a5e7-4823-43ed-8b97-fba9441423ac")
+<<<<<<< HEAD
 		(at 132.19 115)
+=======
+		(at 150.8325 88.69)
+>>>>>>> 6d77eb0e230e44ca1a8dbfea08e0ff4241872559
 		(descr "LED, diameter 5.0mm, 4 pins, WP154A4, https://www.kingbright.com/attachments/file/psearch/000/00/00/L-154A4SUREQBFZGEW(Ver.11A).pdf")
 		(tags "rgb led")
 		(property "Reference" "D3"
@@ -1129,7 +1133,11 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
+<<<<<<< HEAD
 			(uuid "0ee886e8-f269-4ceb-b98e-47e6b2e0b487")
+=======
+			(uuid "ec1df151-8720-442e-bc58-bd754595e5a9")
+>>>>>>> 6d77eb0e230e44ca1a8dbfea08e0ff4241872559
 		)
 		(fp_arc
 			(start 0.028 -1.038)
@@ -1140,7 +1148,11 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
+<<<<<<< HEAD
 			(uuid "8d2e52cf-92ce-4c33-8e2b-407e9e4a4fdf")
+=======
+			(uuid "a1db2566-04e3-4e6b-84dd-90f54dcf1195")
+>>>>>>> 6d77eb0e230e44ca1a8dbfea08e0ff4241872559
 		)
 		(fp_arc
 			(start 0.660401 -1.015999)
@@ -1151,7 +1163,11 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
+<<<<<<< HEAD
 			(uuid "f547fba5-9ba0-42e4-b048-575568aaa220")
+=======
+			(uuid "db0e2884-26d5-42e1-b3f2-a0202ad60c36")
+>>>>>>> 6d77eb0e230e44ca1a8dbfea08e0ff4241872559
 		)
 		(fp_arc
 			(start 4.372086 2.315056)
@@ -1162,7 +1178,11 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
+<<<<<<< HEAD
 			(uuid "965a50fb-3d64-4802-b8b7-67ea5563d6dd")
+=======
+			(uuid "3e2399fa-f2ab-41fb-ba64-3dcdbc118ec1")
+>>>>>>> 6d77eb0e230e44ca1a8dbfea08e0ff4241872559
 		)
 		(fp_arc
 			(start 4.804334 2.556887)
@@ -1173,7 +1193,11 @@
 				(type solid)
 			)
 			(layer "F.SilkS")
+<<<<<<< HEAD
 			(uuid "319f9a01-c0b5-4d7c-8b4f-10e835084aca")
+=======
+			(uuid "be8c8654-523a-47ea-9b14-fd2a4026a5aa")
+>>>>>>> 6d77eb0e230e44ca1a8dbfea08e0ff4241872559
 		)
 		(fp_line
 			(start -1.02 -2.49)
@@ -1183,7 +1207,11 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
+<<<<<<< HEAD
 			(uuid "2e1fe01c-8fed-4c77-acf3-d6336b377cf7")
+=======
+			(uuid "1320b9f3-4d3f-4718-a4ab-777927e97eaa")
+>>>>>>> 6d77eb0e230e44ca1a8dbfea08e0ff4241872559
 		)
 		(fp_line
 			(start -1.02 4.01)
@@ -1193,7 +1221,11 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
+<<<<<<< HEAD
 			(uuid "add91b2b-7e9f-4dac-a625-3caf06702b83")
+=======
+			(uuid "3a1fb986-1c58-4fd5-8080-0aa31e59e9c0")
+>>>>>>> 6d77eb0e230e44ca1a8dbfea08e0ff4241872559
 		)
 		(fp_line
 			(start 5.84 -2.49)
@@ -1203,7 +1235,11 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
+<<<<<<< HEAD
 			(uuid "4493a519-0e40-4b5f-a03b-34431a88c067")
+=======
+			(uuid "7ab84e4d-869f-48ae-8cd0-4b2ff59c8468")
+>>>>>>> 6d77eb0e230e44ca1a8dbfea08e0ff4241872559
 		)
 		(fp_line
 			(start 5.84 4.01)
@@ -1213,7 +1249,11 @@
 				(type solid)
 			)
 			(layer "F.CrtYd")
+<<<<<<< HEAD
 			(uuid "321fe0d6-d274-40da-a040-e9caaf9366d3")
+=======
+			(uuid "04016de9-55a3-4854-9539-040297f15282")
+>>>>>>> 6d77eb0e230e44ca1a8dbfea08e0ff4241872559
 		)
 		(fp_line
 			(start -0.087 -0.707694)
@@ -1223,7 +1263,11 @@
 				(type solid)
 			)
 			(layer "F.Fab")
+<<<<<<< HEAD
 			(uuid "9593da5b-3405-45e3-832e-1f03d29bca8e")
+=======
+			(uuid "c101f721-cae1-4c04-89c8-7d1e073d78f8")
+>>>>>>> 6d77eb0e230e44ca1a8dbfea08e0ff4241872559
 		)
 		(fp_arc
 			(start -0.087 -0.707694)
@@ -1234,7 +1278,11 @@
 				(type solid)
 			)
 			(layer "F.Fab")
+<<<<<<< HEAD
 			(uuid "ab2af5da-8357-4dc2-a8c7-1b107c479e55")
+=======
+			(uuid "e31c7a46-63ad-4fd7-9133-0451e0eb119f")
+>>>>>>> 6d77eb0e230e44ca1a8dbfea08e0ff4241872559
 		)
 		(fp_circle
 			(center 2.413 0.762)
@@ -1245,7 +1293,11 @@
 			)
 			(fill no)
 			(layer "F.Fab")
+<<<<<<< HEAD
 			(uuid "881544b3-7f5b-4466-8242-c430de16ae4b")
+=======
+			(uuid "20bf7d29-16df-40b8-b596-43c04c359214")
+>>>>>>> 6d77eb0e230e44ca1a8dbfea08e0ff4241872559
 		)
 		(fp_text user "${REFERENCE}"
 			(at 2.413 -3.198 0)
@@ -1265,7 +1317,11 @@
 			(layers "*.Cu" "*.Mask")
 			(remove_unused_layers no)
 			(roundrect_rratio 0.25)
+<<<<<<< HEAD
 			(net 5 "unconnected-(D3-DOUT-Pad1)")
+=======
+			(net 6 "unconnected-(D3-DOUT-Pad1)")
+>>>>>>> 6d77eb0e230e44ca1a8dbfea08e0ff4241872559
 			(pinfunction "DOUT")
 			(pintype "output")
 			(uuid "adcf6668-a90a-460f-85ac-a3d088e0361d")
