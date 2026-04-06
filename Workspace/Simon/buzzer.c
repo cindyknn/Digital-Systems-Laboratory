@@ -7,9 +7,16 @@
 // ====================================================================================================================
 /* TODO - write these functions! */
 
-void SetBuzzerPeriod(uint16_t period) {
-    TIMA1->COUNTERREGS.LOAD = period; // Period is LOAD+1 - this is 8000000/4000 = 2kHz
-    TIMA1->COUNTERREGS.CC_01[0] = (period  + 1) >> 1; // half of load to make this a square wave
+// void SetBuzzerPeriod(uint16_t period) {
+//     TIMA1->COUNTERREGS.LOAD = period; // Period is LOAD+1 - this is 8000000/4000 = 2kHz
+//     TIMA1->COUNTERREGS.CC_01[0] = (period  + 1) >> 1; // half of load to make this a square wave
+//     return;
+// }
+
+void SetBuzzerPeriod(uint16_t period) {    
+    TIMA1->COUNTERREGS.LOAD = period - 1;
+    TIMA1->COUNTERREGS.CC_01[0] = (TIMA1->COUNTERREGS.LOAD + 1) / 2; // 50% duty cycle    
+    // TIMA1->COUNTERREGS.CC_01[0] = (TIMA1->COUNTERREGS.LOAD + 1) / 400; /// Smaller volume for testing: 0.25% duty cycle   
     return;
 }
 
